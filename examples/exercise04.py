@@ -14,15 +14,7 @@ print(first, mirror)
 
 import random
 
-sets = int(input("How many lottery number sets to generate? "))
-def lottery(draws):
-    draws = sets
-    pop = range(41)
-    sample = random.sample(pop, k= 7)
-    for value in range(draws):
-        return sample
 
-print(lottery(sets))
 
 
 draws = int(input("How many lottery number sets to generate? "))
