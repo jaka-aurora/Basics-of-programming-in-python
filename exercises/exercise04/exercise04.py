@@ -14,14 +14,23 @@ print(first, mirror)
 
 import random
 
+def lottery():
+    numbers = [0,0,0,0,0,0,0]
+    position = 0
+    
+    while True:
+        number = random.randrange(1,41)
 
+        if number in numbers:
+            continue
 
+        numbers[position] = number
+        position += 1
+        if position >= 7:
+            break
 
-draws = int(input("How many lottery number sets to generate? "))
-pop = range(41)
-sample = random.choices(pop, k= 7)
-while draws > 0:
-    for value in range(draws):
-        print(sample)
-    if draws not in range(draws):
-        break
+    return sorted(numbers)
+ 
+num_sets = int(input("How many sets?"))
+for i in range(0,num_sets):
+    print(lottery())
