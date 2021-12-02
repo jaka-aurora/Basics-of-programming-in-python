@@ -10,12 +10,12 @@ class Vehicle:
     def __str__(self):
         return self.make + " " + self.model + ", " + str(self.engine_cc) + "cc, " + str(self.power_kw) + "kw"
     
-    make = ""
-    model = ""
-    engine_cc = 0
-    power_kw = 0
+    # make = ""
+    # model = ""
+    # engine_cc = 0
+    # power_kw = 0
 
-#class-specific methods: add a new method that returns the power of vehicle to horsepower
-def horsepower(self):
-    return self.power_kw * 1.341
+    #class-specific methods: add a new method that returns the power of vehicle to horsepower
+    def horsepower(self):
+        return self.power_kw * 1.341
 
