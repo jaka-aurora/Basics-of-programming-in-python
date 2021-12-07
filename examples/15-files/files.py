@@ -25,6 +25,7 @@ file = open(path + filename, "w")
 file.write("Files example, writing file to users home folder")
 file.close()
 
+#writing lines in a file
 filename = "multiline-text.txt"
 lines = ["First line\n", "Second line\n", "Third line\n"]
 try:
@@ -35,6 +36,7 @@ except Exception as e:
 finally:
     file.close()
 
+#read lines from file
 lines = [""]
 try:
     file = open(path + filename, "r")
