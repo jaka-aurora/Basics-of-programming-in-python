@@ -8,6 +8,7 @@ while True:
     students.append(name)
     if not name:
         break
-    for name in students:
-        print(name)
+print("You added " + str(len(students)) + " names.")
+print(*students, sep = ", ")
+
 
