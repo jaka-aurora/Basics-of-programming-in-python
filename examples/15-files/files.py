@@ -62,8 +62,8 @@ vehicles.append(Vehicle("Toyota", "Supra", 2999, 200))
 vehicles.append(Vehicle("Plymouth", "Cuda", 6845, 597))
 
 # print the contents of the vehicle list
-for vehicle in vehicles:
-    print(vehicle)
+# for vehicle in vehicles:
+#     print(vehicle)
 
 # write a list of Vehicles into the vehicles.dat
 # the pickle library will save the list objects in binary format

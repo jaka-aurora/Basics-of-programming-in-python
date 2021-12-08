@@ -4,18 +4,34 @@
 # The application should be terminated if the user does not enter an integer or a floating point number.
 # Use a text editor to check the contents of the files.
 
-import os.path
 
-path = os.path.expanduser("~/files-example")
-if not os.path.exists(path): os.makedirs(path)
-path += "/"
+ask = input("Give me a number: ")
+num_int = []
+num_float = []
 
-filename = "numbers.txt"
-lines = []
-try:
-    file = open(path + filename, "w")
-    file.writelines(lines)
-except Exception as e:
-    print("Failed to write file: " + filename)
-finally:
-    file.close()
+def switch_float(a):
+    f = float(a)
+    return f
+
+while True:
+    try:
+        ask_to_num = switch_float(ask)
+        if float.is_integer(ask_to_num):
+            num_int.append(ask)
+            ask = input("Give me a number: ")
+        else:
+            num_float.append(ask)
+            ask = input("Give me a number: ")
+    except ValueError:
+        print("Input is not a number!")
+        break
+        
+num_int_file = open("num_int.txt", "w")
+num_int_file.write("\n".join(num_int))
+num_int_file.close()
+
+num_float_file = open("num_float.txt", "w")
+num_float_file.write("\n".join(num_float))
+num_float_file.close()
+
+print("Your inputs have been saved in files.")
