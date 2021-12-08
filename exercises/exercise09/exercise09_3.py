@@ -1,7 +1,6 @@
 # 9.3
 # calling the TypeError exception doesn't show the full error message
 
-
 def isthiszero(num):    # function takes one parameter and returns true if value is zero
         if num == 0:
             return True

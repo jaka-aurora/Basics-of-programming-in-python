@@ -26,25 +26,21 @@ print("Total price of the cars is", total_sum)
 
 import random
 
-list_cars = []
-
 def cars():
     random_car = Car()
     brands = ["Audi", "BMW", "Ford", "Opel", "Skoda", "Volvo", "VW"]
     list_cars = []
-    position = 0
 
     while True:
         for i in brands:
             random_car.brand = random.choice(brands) # pick random brand from list of brands
+            random_car.model = "unknown"
             random_car.price = random.randint(1000, 10000) # pick random price from range
-            return random_car
-        
-        list_cars[position] = list_cars.append(random_car)
-        position += 1
-        if position >= 5:
+        c = (random_car.brand, random_car.model, random_car.price)
+        list_cars.append(c)
+        if len(list_cars) < 5:
+            continue
+        if len(list_cars) > 5:
             break
-
-    return list_cars
-
+        return list_cars
 print(cars())
