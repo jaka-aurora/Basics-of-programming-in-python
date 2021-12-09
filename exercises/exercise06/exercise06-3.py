@@ -8,7 +8,5 @@ while True:
     students.append(name)
     if not name:
         break
-print("You added " + str(len(students)) + " names.")
-print(*students, sep = ", ")
-
-
+print("You added " + str(len(students[:-1])) + " students.")
+print(*students)

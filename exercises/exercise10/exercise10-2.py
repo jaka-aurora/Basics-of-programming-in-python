@@ -6,6 +6,22 @@
 # Sort the names alphabetically before printing.
 # Also note any other exceptions that may be caused by handling the file.
 
+from typing import Counter
 
-f = open("~\files-exercises", "names.txt", "rt")
-print(f.read()) 
+
+filename = "names.txt"
+names = [""]
+try:
+    file = open(filename, "rt")
+    names = file.readlines()
+except:
+    print("Failed to read file: " + filename)
+finally:
+    file.close()
+
+sorted_names = sorted(names)
+for name in sorted_names:
+    print("{}".format(name.strip()))
+    print(sorted_names.count(name))
+c = Counter(sorted_names)
+print(sum(c.values()))

@@ -4,40 +4,34 @@
 # Then open the file for reading and print the contents of the file line by line to the console.
 # Be aware of any exceptions that may be caused by handling the file.
 
-import os.path
+give_name = input("Enter last name: ")
+last_names = []
 
-name = input("Enter last name: ")
+def append_name(a):
+    last_names.append(a)
+    return last_names
 
-path = os.path.expanduser("~/files-exercises")
-if not os.path.exists(path): os.makedirs(path)
-path += "/"
+while True:
+    append_name(give_name)
+    filename = "lastnames.txt"
+    try:
+        file = open(filename, "w")
+        file.writelines(last_names)
+    except:
+        print("Failed to write file: " + filename)
+    finally:
+        file.close()
+        break
 
-filename = "rollcall.txt"
-roll = []
+last_names.clear()
 
 try:
-    file = open(path + filename, "x")
-except Exception as e:
-    print("Failed to open file: " + filename)
-finally:
-    file.close()
-
-try:
-    file = open(path + filename, "a")
-    file.writelines(roll.append(name))
-except Exception as e:
-    print("Failed to write file: " + filename)
-finally:
-    file.close()
-
-#read lines from file
-lines = [""]
-try:
-    file = open(path + filename, "r")
-    lines = file.readlines()
+    file = open(filename, "r")
+    last_names = file.readlines()
 except:
     print("Failed to read file: " + filename)
 finally:
     file.close()
 
-print(lines)
+for name in last_names:
+    print("{}".format(name.strip()))

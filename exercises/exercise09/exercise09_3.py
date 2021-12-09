@@ -10,6 +10,6 @@ def isthiszero(num):    # function takes one parameter and returns true if value
             raise TypeError("Input must be a number") # raises exception if parameter is not a number
 
 try:
-    print(isthiszero(0.1))
+    print(isthiszero(a))
 except TypeError:
-    print("Input must be number")
+    print("Input must be number") 
